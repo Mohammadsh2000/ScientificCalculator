@@ -492,8 +492,8 @@ body::after {
   <div class="btn-row">
     <button class="btn btn-num" onclick="calc('0')" data-primary="0"></button>
     <button class="btn btn-num" onclick="calc('.')" data-primary="."></button>
-    <button class="btn btn-func" onclick="calc('exp')" data-primary="EXP" data-shift="π"></button>
-    <button class="btn btn-func" onclick="calc('ans')" data-primary="Ans" data-shift="e"></button>
+    <button class="btn btn-func" onclick="calc('exp')" data-primary="π" data-shift="×10^"></button>
+    <button class="btn btn-func" onclick="calc('ans')" data-primary="e" data-shift="Ans"></button>
     <button class="btn btn-eq" onclick="calc('=')" data-primary="="></button>
   </div>
 
@@ -652,6 +652,7 @@ function buildEvalString() {
     else if(tok==='-'){parts.push('-');i++;}
     else if(tok==='*'){parts.push('*');i++;}
     else if(tok==='/'){parts.push('/');i++;}
+    else if(tok==='^('){parts.push('**(');i++;}
     else if(tok==='^'){parts.push('**');i++;}
     else if(tok==='^2'){parts.push('**2');i++;}
     else if(tok==='^(-1)'){parts.push('**(-1)');i++;}
@@ -801,8 +802,8 @@ function calc(fn) {
     case 'tan':insertAtCursor('tan(','tan(');break;
     case 'neg':insertAtCursor('neg(','(-');break;
     case 'frac':insertAtCursor('/','/');break;
-    case 'exp':insertAtCursor('E','\u00d710^');break;
-    case 'ans':insertAtCursor('ANS','Ans');break;
+    case 'exp':insertAtCursor(String(Math.PI),'\u03c0');break;
+    case 'ans':insertAtCursor('e','e');break;
     case 'del':
       if(cursorPos>0){tokens.splice(cursorPos-1,1);displayParts.splice(cursorPos-1,1);cursorPos--;}
       break;
@@ -815,7 +816,7 @@ function calc(fn) {
     case 'fact':insertAtCursor('!','!');break;
     case 'nCr':insertAtCursor('C','C');break;
     case 'pol':insertAtCursor('Pol(','Pol(');break;
-    case 'pwr':insertAtCursor('^','^');break;
+    case 'pwr':insertAtCursor('^(','^(');break;
     case 'rand':resultText=formatResult(Math.random());break;
   }
   renderDisplay();
@@ -833,8 +834,8 @@ function handleShift(fn){
     case 'tan':insertAtCursor('atan(','tan\u207b\u00b9(');break;
     case 'neg':insertAtCursor('abs(','Abs(');break;
     case 'frac':insertAtCursor('/','/');break;
-    case 'exp':insertAtCursor(String(Math.PI),'\u03c0');break;
-    case 'ans':insertAtCursor('e','e');break;
+    case 'exp':insertAtCursor('E','\u00d710^');break;
+    case 'ans':insertAtCursor('ANS','Ans');break;
     case 'mem+':if(lastResult!==null){memory-=lastResult;if(Math.abs(memory)<1e-10){memory=0;hasMemory=false;}resultText=formatResult(memory);}break;
     case 'sto':insertAtCursor('RCL','RCL');break;
     case 'fact':insertAtCursor('nPr(','nPr(');break;
